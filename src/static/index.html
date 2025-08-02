@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestão de Orfanatos</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#dashboard">
+                <i class="bi bi-house-heart-fill me-2"></i>
+                Sistema de Gestão de Orfanatos
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#dashboard" data-page="dashboard">
+                            <i class="bi bi-speedometer2 me-1"></i>Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#criancas" data-page="criancas">
+                            <i class="bi bi-people-fill me-1"></i>Crianças
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#movimentos" data-page="movimentos">
+                            <i class="bi bi-arrow-left-right me-1"></i>Movimentos
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#responsaveis" data-page="responsaveis">
+                            <i class="bi bi-person-check-fill me-1"></i>Responsáveis
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#visitas" data-page="visitas">
+                            <i class="bi bi-calendar-event me-1"></i>Visitas
+                        </a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                            <i class="bi bi-bar-chart-fill me-1"></i>Relatórios
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#relatorios-periodo" data-page="relatorios-periodo">Por Período</a></li>
+                            <li><a class="dropdown-item" href="#relatorios-demografico" data-page="relatorios-demografico">Demográfico</a></li>
+                            <li><a class="dropdown-item" href="#relatorios-visitas" data-page="relatorios-visitas">Visitas</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#alertas" data-page="alertas">Alertas</a></li>
+                        </ul>
+                    </li>
+                </ul>
+                
+                <ul class="navbar-nav">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                            <i class="bi bi-person-circle me-1"></i>
+                            <span id="user-name">Usuário</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li><a class="dropdown-item" href="#perfil" data-page="perfil">
+                                <i class="bi bi-person me-2"></i>Meu Perfil
+                            </a></li>
+                            <li><a class="dropdown-item" href="#usuarios" data-page="usuarios" id="menu-usuarios" style="display: none;">
+                                <i class="bi bi-people me-2"></i>Usuários
+                            </a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#" onclick="logout()">
+                                <i class="bi bi-box-arrow-right me-2"></i>Sair
+                            </a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container-fluid mt-5 pt-3">
+        <!-- Login Page -->
+        <div id="login-page" class="page-content">
+            <div class="row justify-content-center">
+                <div class="col-md-6 col-lg-4">
+                    <div class="card shadow">
+                        <div class="card-body p-5">
+                            <div class="text-center mb-4">
+                                <i class="bi bi-house-heart-fill text-primary" style="font-size: 3rem;"></i>
+                                <h3 class="mt-3">Sistema de Gestão de Orfanatos</h3>
+                                <p class="text-muted">Faça login para continuar</p>
+                            </div>
+                            
+                            <form id="login-form">
+                                <div class="mb-3">
+                                    <label for="username" class="form-label">Usuário ou Email</label>
+                                    <input type="text" class="form-control" id="username" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="password" class="form-label">Senha</label>
+                                    <input type="password" class="form-control" id="password" required>
+                                </div>
+                                <div class="d-grid">
+                                    <button type="submit" class="btn btn-primary">
+                                        <i class="bi bi-box-arrow-in-right me-2"></i>Entrar
+                                    </button>
+                                </div>
+                            </form>
+                            
+                            <div id="login-error" class="alert alert-danger mt-3" style="display: none;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard Page -->
+        <div id="dashboard-page" class="page-content" style="display: none;">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2><i class="bi bi-speedometer2 me-2"></i>Dashboard</h2>
+                <button class="btn btn-outline-primary" onclick="loadDashboard()">
+                    <i class="bi bi-arrow-clockwise me-1"></i>Atualizar
+                </button>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="row mb-4" id="stats-cards">
+                <!-- Cards serão carregados dinamicamente -->
+            </div>
+
+            <!-- Charts Row -->
+            <div class="row mb-4">
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="card-title mb-0">Distribuição por Sexo</h5>
+                        </div>
+                        <div class="card-body">
+                            <canvas id="sexo-chart"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="card-title mb-0">Distribuição por Faixa Etária</h5>
+                        </div>
+                        <div class="card-body">
+                            <canvas id="idade-chart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Alerts -->
+            <div class="row">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="card-title mb-0">Alertas Importantes</h5>
+                        </div>
+                        <div class="card-body" id="alertas-dashboard">
+                            <!-- Alertas serão carregados dinamicamente -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Crianças Page -->
+        <div id="criancas-page" class="page-content" style="display: none;">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2><i class="bi bi-people-fill me-2"></i>Gestão de Crianças</h2>
+                <button class="btn btn-primary" onclick="showCriancaModal()">
+                    <i class="bi bi-plus-lg me-1"></i>Nova Criança
+                </button>
+            </div>
+
+            <!-- Filters -->
+            <div class="card mb-4">
+                <div class="card-body">
+                    <div class="row g-3">
+                        <div class="col-md-3">
+                            <input type="text" class="form-control" id="search-criancas" placeholder="Buscar por nome...">
+                        </div>
+                        <div class="col-md-2">
+                            <select class="form-select" id="filter-status">
+                                <option value="">Todos os Status</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <select class="form-select" id="filter-sexo">
+                                <option value="">Todos os Sexos</option>
+                                <option value="M">Masculino</option>
+                                <option value="F">Feminino</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <input type="number" class="form-control" id="filter-idade-min" placeholder="Idade mín.">
+                        </div>
+                        <div class="col-md-2">
+                            <input type="number" class="form-control" id="filter-idade-max" placeholder="Idade máx.">
+                        </div>
+                        <div class="col-md-1">
+                            <button class="btn btn-outline-primary w-100" onclick="loadCriancas()">
+                                <i class="bi bi-search"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Crianças Table -->
+            <div class="card">
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Foto</th>
+                                    <th>Nome</th>
+                                    <th>Idade</th>
+                                    <th>Sexo</th>
+                                    <th>Status</th>
+                                    <th>Data Entrada</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody id="criancas-table-body">
+                                <!-- Dados serão carregados dinamicamente -->
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <!-- Pagination -->
+                    <nav aria-label="Paginação">
+                        <ul class="pagination justify-content-center" id="criancas-pagination">
+                            <!-- Paginação será carregada dinamicamente -->
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+        </div>
+
+        <!-- Other pages will be loaded dynamically -->
+        <div id="dynamic-content" class="page-content" style="display: none;">
+            <!-- Conteúdo dinâmico das outras páginas -->
+        </div>
+    </main>
+
+    <!-- Modals will be added here -->
+    <div id="modals-container"></div>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="loading-overlay" style="display: none;">
+        <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">Carregando...</span>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Custom JS -->
+    <script src="js/app.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/criancas.js"></script>
+</body>
+</html>
+
